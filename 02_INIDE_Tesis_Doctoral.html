@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INIDE — Tesis Doctoral</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@700;800&display=swap');
+:root {
+  --green-900:#1a3a1a; --green-800:#1B5E20; --green-700:#2E7D32; --green-600:#388E3C;
+  --green-100:#E8F5E9; --green-50:#f1f8f1; --teal:#00897B; --teal-light:#E0F2F1;
+  --ig-pink:#E91E63; --ig-bg:#FFF0F3; --ig-border:#F48FB1;
+  --ln-blue:#0077B5; --ln-bg:#EBF5FB; --ln-border:#90CAF9;
+  --text-dark:#1a1a1a; --text-mid:#444; --text-light:#777;
+  --bg:#FAFDF9; --card-bg:#fff; --border-light:#e0e0e0; --radius:12px;
+  --shadow:0 2px 16px rgba(30,70,30,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);line-height:1.6}
+.header{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 60%,var(--teal) 100%);padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,0.05) 0%,transparent 50%)}
+.header-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.3rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.9);margin-bottom:0.8rem}
+.header h1{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:0.3rem}
+.header p{color:rgba(255,255,255,0.75);font-size:0.95rem}
+.container{max-width:780px;margin:0 auto;padding:1.5rem}
+.info-box{background:var(--teal-light);border-left:4px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.2rem;margin:1.5rem 0;font-size:0.88rem;color:var(--text-mid);line-height:1.7}
+.info-box strong{color:var(--green-800)}
+.section{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem;margin-bottom:1.5rem;border:1px solid var(--border-light)}
+.section-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--green-800);margin-bottom:1.2rem;padding-bottom:0.6rem;border-bottom:2px solid var(--green-100);display:flex;align-items:center;gap:0.5rem}
+.section-title .num{background:var(--green-800);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:700;flex-shrink:0}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:600;font-size:0.85rem;color:var(--green-800);margin-bottom:0.35rem}
+.field input[type="text"],.field textarea{width:100%;padding:0.65rem 0.85rem;border:1.5px solid var(--border-light);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);background:var(--green-50);transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+.field input[type="text"]:focus,.field textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 3px rgba(46,125,50,0.1)}
+.field input[type="text"]::placeholder,.field textarea::placeholder{color:#aaa;font-style:italic}
+.field textarea{resize:vertical;min-height:50px}
+.field .hint{font-size:0.75rem;color:var(--text-light);margin-top:0.25rem;font-style:italic}
+.char-count{font-size:0.72rem;color:var(--text-light);text-align:right;margin-top:0.15rem}
+.char-count.over{color:#E53935;font-weight:600}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:0.5rem}
+.photo-slot{border:2px dashed var(--border-light);border-radius:var(--radius);background:var(--green-50);text-align:center;padding:1rem 0.5rem;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photo-slot:hover{border-color:var(--green-600);background:var(--green-100)}
+.photo-slot.has-image{border-style:solid;border-color:var(--green-600);padding:0.4rem}
+.photo-slot input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}
+.photo-slot .photo-icon{font-size:2rem;margin-bottom:0.4rem}
+.photo-slot .photo-label{font-size:0.75rem;font-weight:600;color:var(--green-800)}
+.photo-slot .photo-hint{font-size:0.68rem;color:var(--text-light);margin-top:0.2rem}
+.photo-slot img{max-width:100%;max-height:140px;border-radius:8px;object-fit:cover}
+.photo-slot .remove-photo{position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.photo-slot .remove-photo:hover{background:rgba(200,0,0,0.8)}
+.photo-count{margin-top:0.6rem;font-size:0.8rem;color:var(--text-light)}
+.photo-count strong{color:var(--green-700)}
+.hashtag-fixed{background:var(--green-100);padding:0.5rem 0.8rem;border-radius:8px;font-size:0.85rem;color:var(--green-700);font-weight:600;display:inline-block;margin-top:0.3rem}
+.btn-row{display:flex;gap:0.8rem;margin-top:0.5rem}
+.generate-btn,.email-btn{flex:1;padding:1rem;color:#fff;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;letter-spacing:0.5px}
+.generate-btn{background:linear-gradient(135deg,var(--green-800),var(--green-600))}
+.generate-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(30,70,30,0.25)}
+.email-btn{background:linear-gradient(135deg,#B71C1C,#E53935);display:none}
+.email-btn.visible{display:block}
+.email-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(183,28,28,0.25)}
+.generate-btn:active,.email-btn:active{transform:translateY(0)}
+.output-area{display:none;margin-top:1.5rem}
+.output-area.visible{display:block}
+.output-card{border-radius:var(--radius);padding:1.5rem;margin-bottom:1.2rem;border:2px solid}
+.output-card.instagram{background:var(--ig-bg);border-color:var(--ig-border)}
+.output-card.linkedin{background:var(--ln-bg);border-color:var(--ln-border)}
+.output-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid rgba(0,0,0,0.08)}
+.output-card-header h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:0.4rem}
+.output-card.instagram .output-card-header h3{color:var(--ig-pink)}
+.output-card.linkedin .output-card-header h3{color:var(--ln-blue)}
+.copy-btn{padding:0.45rem 1rem;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.3rem}
+.output-card.instagram .copy-btn{background:var(--ig-pink);color:#fff}
+.output-card.instagram .copy-btn:hover{background:#C2185B}
+.output-card.linkedin .copy-btn{background:var(--ln-blue);color:#fff}
+.output-card.linkedin .copy-btn:hover{background:#005a8c}
+.copy-btn.copied{background:var(--green-700)!important}
+.output-text{white-space:pre-wrap;font-size:0.9rem;line-height:1.7;color:var(--text-dark);font-family:'DM Sans',sans-serif;user-select:all}
+.email-reminder{background:#FFF3E0;border:2px solid #FFB74D;border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.2rem;font-size:0.88rem;color:var(--text-mid);line-height:1.6;display:none}
+.email-reminder.visible{display:block}
+.email-reminder strong{color:#E65100}
+.page-footer{text-align:center;padding:2rem 1rem;font-size:0.78rem;color:var(--text-light);border-top:1px solid var(--border-light);margin-top:2rem}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.output-area.visible .output-card{animation:fadeInUp 0.4s ease-out forwards}
+.output-area.visible .output-card:nth-child(2){animation-delay:0.15s}
+.output-area.visible .output-card:nth-child(3){animation-delay:0.25s}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}.header h1{font-size:1.6rem}.section{padding:1.2rem}.btn-row{flex-direction:column}.photo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">Plantilla Redes Sociales</div>
+  <h1>🎓 Tesis Doctoral</h1>
+  <p>INIDE · Universidad de Extremadura</p>
+</div>
+<div class="container">
+  <div class="info-box"><strong>📋 Instrucciones:</strong> Rellena los datos de la tesis y pulsa <strong>"Generar textos"</strong>. Envía por email con el botón rojo.<br><strong>📷</strong> Sube una foto del nuevo/a doctor/a (defensa, birrete, etc.).</div>
+  <div class="section"><div class="section-title"><span class="num">1</span> Datos de la Tesis</div><div class="field"><label>Nombre del nuevo/a Doctor/a</label><input type="text" id="nombre_doctor" placeholder="Ej: Rosa Ayuso Moreno"></div><div class="field-row"><div class="field"><label>@ Instagram</label><textarea rows="2" id="ig_doctor" placeholder="Ej: @Rosa_Ayuso"></textarea><div class="hint">Si no tiene Instagram, pon solo el nombre sin @</div></div><div class="field"><label>@ LinkedIn</label><textarea rows="2" id="ln_doctor" placeholder="Ej: Rosa Ayuso Moreno"></textarea><div class="hint">Si no tiene LinkedIn, pon solo el nombre sin @</div></div></div><div class="field"><label>Título de la Tesis</label><input type="text" id="titulo_tesis" placeholder="Ej: Efectos de la actividad física sobre..."></div><div class="field"><label>Director/es de Tesis (nombres)</label><input type="text" id="directores" placeholder="Ej: Rafael Timón Andrada, Tomás García Calvo"></div><div class="field-row"><div class="field"><label>@ Instagram</label><textarea rows="2" id="ig_directores" placeholder="Ej: Rafael Timón @tgarciacalvo"></textarea><div class="hint">Si no tiene Instagram, pon solo el nombre sin @</div></div><div class="field"><label>@ LinkedIn</label><textarea rows="2" id="ln_directores" placeholder="Ej: Rafael Timón Andrada @tgarciacalvo"></textarea><div class="hint">Si no tiene LinkedIn, pon solo el nombre sin @</div></div></div><div class="field"><label>Fecha de defensa</label><input type="text" id="fecha_defensa" placeholder="Ej: 15/03/2025"></div><div class="field"><label>Calificación obtenida</label><input type="text" id="calificacion" placeholder="Ej: Sobresaliente Cum Laude"></div></div><div class="section"><div class="section-title"><span class="num">2</span> Contenido Clave</div><div class="field"><label>🎯 Pregunta principal de la tesis</label><textarea rows="2" id="pregunta" placeholder="¿Qué quería resolver o investigar?" data-maxlen="200" maxlength="200"></textarea><div class="char-count" id="cc_pregunta">0 / 200</div><div class="hint">Máx. 200 caracteres</div></div><div class="field"><label>🔍 Hallazgo más importante</label><textarea rows="2" id="hallazgo" placeholder="El resultado estrella, en lenguaje comprensible" data-maxlen="200" maxlength="200"></textarea><div class="char-count" id="cc_hallazgo">0 / 200</div><div class="hint">Máx. 200 caracteres</div></div><div class="field"><label>💡 ¿Por qué importa?</label><textarea rows="2" id="importancia" placeholder="¿Cómo afecta al deporte, la salud, la educación...?" data-maxlen="200" maxlength="200"></textarea><div class="char-count" id="cc_importancia">0 / 200</div><div class="hint">Máx. 200 caracteres</div></div><div class="field"><label>💬 Frase o curiosidad del doctor/a</label><textarea rows="2" id="frase" placeholder="Una frase personal o motivadora" data-maxlen="150" maxlength="150"></textarea><div class="char-count" id="cc_frase">0 / 150</div></div></div><div class="section"><div class="section-title"><span class="num">3</span> Foto</div><div style="background:#FFF8E1;border:1.5px solid #FFD54F;border-radius:8px;padding:0.7rem 1rem;margin-bottom:0.8rem;font-size:0.82rem;color:#5D4037;line-height:1.5"><strong>ℹ️ La foto aquí es solo una previsualización</strong> para que veas cómo queda. <strong>No se envía automáticamente.</strong> Cuando pulses "Enviar por email", recuerda <strong>adjuntar las fotos al correo antes de enviarlo</strong>. ¡Eso sí es obligatorio!</div><div class="photo-grid">
+      <div class="photo-slot" id="photoSlot1">
+        <input type="file" id="photoInput1" accept="image/*">
+        <div class="photo-placeholder" id="placeholder1">
+          <div class="photo-icon">🎓</div>
+          <div class="photo-label">Foto: Defensa</div>
+          <div class="photo-hint">Foto del nuevo/a doctor/a</div>
+        </div>
+      </div></div><div class="photo-count" id="photoCount">📷 <strong>0</strong> de 1 fotos seleccionadas</div></div><div class="section"><div class="section-title"><span class="num">4</span> Hashtags</div><div class="field"><label>2 hashtags personalizados (sin el #, separados por espacios)</label><input type="text" id="hashtags" placeholder="Ej: NeurocienciaDeportiva MentalFatigue"></div><div class="hint" style="margin-top:-0.5rem;margin-bottom:0.5rem">Se añadirán automáticamente los 4 fijos</div><div><span class="hashtag-fixed">#INIDE #UEx #InvestigacionDeportiva #CienciaYDeporte</span></div></div>
+  <div class="btn-row">
+    <button class="generate-btn" id="generateBtn">✨ Generar textos para Instagram y LinkedIn</button>
+    <button class="email-btn" id="emailBtn">📧 Enviar por email</button>
+  </div>
+  
+  <div class="output-area" id="outputArea">
+    <div class="email-reminder" id="emailReminder">
+      <strong>⚠️ Al pulsar "Enviar por email":</strong> 1) Se copiará todo el texto, 2) Se abrirá Outlook con rrss.inide@gmail.com, 3) <strong>Pega con Ctrl+V</strong>, 4) <strong>Adjunta las fotos</strong> antes de enviar.
+    </div>
+    <div class="output-card instagram">
+      <div class="output-card-header">
+        <h3>📱 Instagram</h3>
+        <button class="copy-btn" id="copyIgBtn">📋 Copiar</button>
+      </div>
+      <div class="output-text" id="igOutput"></div>
+    </div>
+    <div class="output-card linkedin">
+      <div class="output-card-header">
+        <h3>💼 LinkedIn</h3>
+        <button class="copy-btn" id="copyLnBtn">📋 Copiar</button>
+      </div>
+      <div class="output-text" id="lnOutput"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  INIDE · Instituto Universitario de Investigación e Innovación en el Deporte · Universidad de Extremadura<br>
+  📧 dir_inide@unex.es · rrss.inide@gmail.com · Este archivo funciona 100% en local.
+</div>
+<script>
+var igTextGlobal = '';
+var lnTextGlobal = '';
+
+document.getElementById('generateBtn').addEventListener('click', function() {
+  var nom = val('nombre_doctor') || '[Nombre]';
+  var igd = val('ig_doctor') || '@[doctor]';
+  var lnd = val('ln_doctor') || '[Doctor/a]';
+  var tit = val('titulo_tesis') || '[T\u00edtulo tesis]';
+  var dirs = val('directores') || '[Directores]';
+  var igdir = val('ig_directores') || '@[director]';
+  var lndir = val('ln_directores') || '[Director/a]';
+  var fecha = val('fecha_defensa') || '[Fecha]';
+  var calif = val('calificacion') || '[Calificaci\u00f3n]';
+  var preg = val('pregunta') || '[Pregunta principal]';
+  var hall = val('hallazgo') || '[Hallazgo clave]';
+  var imp = val('importancia') || '[Por qu\u00e9 importa]';
+  var frase = val('frase') || '';
+  var ht = buildHashtags();
+
+  igTextGlobal = '\ud83c\udf93\ud83c\udf89 \u00a1NUEVA DOCTORA / NUEVO DOCTOR EN EL INIDE!\n\n\u00a1Enhorabuena a nuestr@ compa\u00f1er@ ' + igd + '! Ha defendido con \u00e9xito su tesis doctoral:\n\n\ud83d\udcd6 \u201c' + tit + '\u201d\n\n\ud83c\udfaf \u00bfQu\u00e9 investigaba?\n' + preg + '\n\n\ud83d\udd0d Hallazgo clave:\n\ud83d\udd39 ' + hall + '\n\n\ud83d\udca1 \u00bfPor qu\u00e9 importa?\n' + imp + (frase ? '\n\n\ud83d\udcac \u201c' + frase + '\u201d' : '') + '\n\n\ud83d\ude4f Dirigida por ' + igdir + '\n\n' + ht;
+
+  lnTextGlobal = '\ud83c\udf93 Nuevo/a Doctor/a en el INIDE \u2013 Universidad de Extremadura\n\nNos enorgullece comunicar que ' + nom + ' ha defendido con \u00e9xito su tesis doctoral en el INIDE.\n\n\ud83d\udcd6 T\u00edtulo: \u201c' + tit + '\u201d\n\ud83d\udcc5 Fecha: ' + fecha + '\n\u2b50 Calificaci\u00f3n: ' + calif + '\n\n\ud83c\udfaf Objetivo:\n' + preg + '\n\n\ud83d\udd0d Hallazgo principal:\n\ud83d\udd39 ' + hall + '\n\n\ud83d\udca1 Implicaciones:\n' + imp + '\n\nDirecci\u00f3n de tesis: ' + lndir + '\n\n\u00a1Felicidades, Doctor/a! \ud83c\udf89\n\n' + ht;
+
+  document.getElementById('igOutput').textContent = igTextGlobal;
+  document.getElementById('lnOutput').textContent = lnTextGlobal;
+  document.getElementById('outputArea').classList.add('visible');
+  document.getElementById('emailBtn').classList.add('visible');
+  document.getElementById('emailReminder').classList.add('visible');
+  document.getElementById('outputArea').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* CHAR COUNTERS */
+var limitFields = document.querySelectorAll('[data-maxlen]');
+limitFields.forEach(function(el) {
+  var max = parseInt(el.getAttribute('data-maxlen'));
+  var counter = document.getElementById('cc_' + el.id);
+  if (!counter) return;
+  el.addEventListener('input', function() {
+    var len = el.value.length;
+    counter.textContent = len + ' / ' + max;
+    counter.classList.toggle('over', len > max);
+  });
+});
+
+/* PHOTOS */
+var photoNames = [];
+for (var i = 0; i < 1; i++) photoNames.push('');
+
+for (var i = 1; i <= 1; i++) {
+  (function(num) {
+    var input = document.getElementById('photoInput' + num);
+    if (!input) return;
+    input.addEventListener('change', function() {
+      var file = this.files[0];
+      if (!file) return;
+      photoNames[num - 1] = file.name;
+      var slot = document.getElementById('photoSlot' + num);
+      var placeholder = document.getElementById('placeholder' + num);
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        placeholder.style.display = 'none';
+        var oldImg = slot.querySelector('img');
+        var oldBtn = slot.querySelector('.remove-photo');
+        if (oldImg) oldImg.remove();
+        if (oldBtn) oldBtn.remove();
+        var img = document.createElement('img');
+        img.src = e.target.result;
+        slot.appendChild(img);
+        var rb = document.createElement('button');
+        rb.className = 'remove-photo';
+        rb.textContent = '\u2715';
+        rb.addEventListener('click', function(ev) { ev.stopPropagation(); ev.preventDefault(); removePhoto(num); });
+        slot.appendChild(rb);
+        slot.classList.add('has-image');
+        updatePhotoCount();
+      };
+      reader.readAsDataURL(file);
+    });
+  })(i);
+}
+
+function removePhoto(num) {
+  var slot = document.getElementById('photoSlot' + num);
+  var placeholder = document.getElementById('placeholder' + num);
+  var input = document.getElementById('photoInput' + num);
+  var img = slot.querySelector('img'); if (img) img.remove();
+  var btn = slot.querySelector('.remove-photo'); if (btn) btn.remove();
+  placeholder.style.display = '';
+  slot.classList.remove('has-image');
+  input.value = '';
+  photoNames[num - 1] = '';
+  updatePhotoCount();
+}
+
+function updatePhotoCount() {
+  var count = photoNames.filter(function(n) { return n !== ''; }).length;
+  var el = document.getElementById('photoCount');
+  if (el) el.innerHTML = '\ud83d\udcf7 <strong>' + count + '</strong> de 1 fotos seleccionadas';
+}
+
+/* HELPERS */
+function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+function buildHashtags() {
+  var custom = val('hashtags').split(/\s+/).filter(Boolean).map(function(h) { return h.charAt(0)==='#'?h:'#'+h; });
+  var fixed = ['#INIDE', '#UEx', '#InvestigacionDeportiva', '#CienciaYDeporte'];
+  return custom.concat(fixed).join(' ');
+}
+
+/* COPY */
+function doCopy(text, btn) {
+  var orig = btn.innerHTML;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.innerHTML = '\u2705 \u00a1Copiado!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+  } catch(e) { alert('No se pudo copiar. Selecciona el texto manualmente.'); }
+}
+
+document.getElementById('copyIgBtn').addEventListener('click', function() { doCopy(igTextGlobal, this); });
+document.getElementById('copyLnBtn').addEventListener('click', function() { doCopy(lnTextGlobal, this); });
+
+/* EMAIL */
+document.getElementById('emailBtn').addEventListener('click', function() {
+  var numPhotos = photoNames.filter(function(n) { return n !== ''; }).length;
+  var photoList = photoNames.filter(function(n) { return n !== ''; }).map(function(n, i) { return '  '+(i+1)+'. '+n; }).join('\n');
+  var photoReminder = numPhotos > 0
+    ? '\n\u26a0\ufe0f ADJUNTA LAS ' + numPhotos + ' FOTO(S) A ESTE EMAIL:\n' + photoList + '\n'
+    : '\n\u26a0\ufe0f NO SE HAN SELECCIONADO FOTOS \u2014 Recuerda adjuntar las im\u00e1genes.\n';
+
+  var fullBody = 'Hola,\n\n' +
+    'Te env\u00edo los textos para redes sociales:\n' +
+    photoReminder + '\n' +
+    '\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n' +
+    '\ud83d\udcf1 TEXTO INSTAGRAM\n' +
+    '\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\n' +
+    igTextGlobal + '\n\n' +
+    '\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n' +
+    '\ud83d\udcbc TEXTO LINKEDIN\n' +
+    '\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\n' +
+    lnTextGlobal + '\n\n' +
+    '\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n' +
+    'Enviado desde la plantilla INIDE.';
+
+  var ta = document.createElement('textarea');
+  ta.value = fullBody;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+
+  var subject = encodeURIComponent('[INIDE RRSS] Nueva tesis doctoral');
+  var outlookUrl = 'https://outlook.office.com/mail/deeplink/compose?to=rrss.inide@gmail.com&subject=' + subject;
+  window.open(outlookUrl, '_blank');
+
+  var btn = document.getElementById('emailBtn');
+  var orig = btn.innerHTML;
+  btn.innerHTML = '\u2705 \u00a1Texto copiado! Pega con Ctrl+V en el email';
+  btn.style.background = 'linear-gradient(135deg, #1B5E20, #2E7D32)';
+  setTimeout(function() { btn.innerHTML = orig; btn.style.background = ''; }, 6000);
+});
+
+</script>
+</body>
+</html>
